@@ -16,7 +16,7 @@ export default function AnimatedFavicon() {
     const favicon = document.querySelector('link[rel="icon"]');
 
     async function start() {
-      const response = await fetch("/jellyfish-icegif-1.gif");
+      const response = await fetch(`${import.meta.env.BASE_URL}jellyfish-icegif-1.gif`);
       const buffer = await response.arrayBuffer();
 
       const gif = parseGIF(buffer);

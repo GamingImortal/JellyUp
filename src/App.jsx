@@ -35,17 +35,21 @@ const portfolio = [
 ]
 
 const navItems = ['Home', 'Services', 'Portfolio', 'About', 'Contact']
+const basePath = import.meta.env.BASE_URL
 const pagePaths = {
-  home: '/',
-  services: '/services',
-  portfolio: '/portfolio',
-  about: '/about',
-  contact: '/contact',
+  home: basePath,
+  services: `${basePath}services`,
+  portfolio: `${basePath}portfolio`,
+  about: `${basePath}about`,
+  contact: `${basePath}contact`,
 }
 
 function getPageFromPath(pathname) {
-  const page = Object.keys(pagePaths).find((key) => pagePaths[key] === pathname.replace(/\/$/, '') || (pathname === '/' && key === 'home'))
-  return page ?? 'home'
+  const route = pathname.startsWith(basePath)
+    ? pathname.slice(basePath.length)
+    : pathname.replace(/^\/+/, '')
+  const slug = route.replace(/\/+$/, '')
+  return Object.keys(pagePaths).find((key) => (key === 'home' ? slug === '' : slug === key)) ?? 'home'
 }
 
 function Jellyfish({ index }) {
@@ -80,7 +84,6 @@ function PageTitle({ title, subtitle }) {
 }
 
 function App() {
-  <AnimatedFavicon />
   const [page, setPage] = useState(() => getPageFromPath(window.location.pathname))
   const [mottoIndex, setMottoIndex] = useState(0)
   const [name, setName] = useState('')
@@ -134,7 +137,7 @@ function App() {
       {Array.from({ length: 8 }, (_, index) => <Jellyfish index={index + 1} key={index} />)}
       <div className="container">
         <header>
-          <a className="logo" href="/" onClick={(event) => { event.preventDefault(); showPage('home') }}>
+          <a className="logo" href={pagePaths.home} onClick={(event) => { event.preventDefault(); showPage('home') }}>
             <i className="fas fa-fish" />
             <span>Jellyfishing Studios</span>
             <b className="desktop-emoji" aria-hidden="true">🪼</b>
