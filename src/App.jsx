@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import './App.css'
+import AnimatedFavicon from './AnimatedFavicon'
 
 const mottoPhrases = [
   "If it crashes, we ain't make it – we swim deeper.",
@@ -79,6 +80,7 @@ function PageTitle({ title, subtitle }) {
 }
 
 function App() {
+  <AnimatedFavicon />
   const [page, setPage] = useState(() => getPageFromPath(window.location.pathname))
   const [mottoIndex, setMottoIndex] = useState(0)
   const [name, setName] = useState('')
@@ -128,6 +130,7 @@ function App() {
 
   return (
     <div className="app-shell" data-theme={activeTheme}>
+      <AnimatedFavicon />
       {Array.from({ length: 8 }, (_, index) => <Jellyfish index={index + 1} key={index} />)}
       <div className="container">
         <header>
